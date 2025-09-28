@@ -12,7 +12,7 @@ class TestOrderPage:
     def test_order_via_header_button(self, driver):
         main_page = MainPage(driver)
         order_page = OrderPage(driver)
-        main_page.accept_cookies()
+        # Убрали accept_cookies()
         main_page.click_order_button_header()
         urls = Urls()
         order_page.wait_for_url_contains('order')
@@ -29,7 +29,7 @@ class TestOrderPage:
     def test_order_via_footer_button(self, driver):
         main_page = MainPage(driver)
         order_page = OrderPage(driver)
-        main_page.accept_cookies()
+        # Убрали accept_cookies()
         main_page.click_order_button_footer()
         urls = Urls()
         order_page.wait_for_url_contains('order')

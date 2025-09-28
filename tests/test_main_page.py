@@ -11,7 +11,7 @@ class TestMainPage:
     @pytest.mark.parametrize('index, expected_answer', [(i, data[1]) for i, data in enumerate(faq_data)])
     def test_faq_section(self, driver, index, expected_answer):
         main_page = MainPage(driver)
-        main_page.accept_cookies()
+        # Убрали accept_cookies() - теперь в conftest.py
         main_page.click_question(index)
         actual_answer = main_page.get_answer_text(index)
         actual_clean = ' '.join(actual_answer.split())
@@ -21,7 +21,7 @@ class TestMainPage:
     @allure.title('Проверка перехода на главную страницу по логотипу Самоката')
     def test_scooter_logo_redirect(self, driver):
         main_page = MainPage(driver)
-        main_page.accept_cookies()
+        # Убрали accept_cookies()
         main_page.click_scooter_logo()
         urls = Urls()
         current_url = main_page.get_current_url()
@@ -30,7 +30,7 @@ class TestMainPage:
     @allure.title('Проверка перехода на Дзен по логотипу Яндекса')
     def test_yandex_logo_redirect(self, driver):
         main_page = MainPage(driver)
-        main_page.accept_cookies()
+        # Убрали accept_cookies()
         original_window = main_page.get_current_window_handle()
         main_page.click_yandex_logo()
         main_page.wait_for_new_window(original_window, timeout=10)
