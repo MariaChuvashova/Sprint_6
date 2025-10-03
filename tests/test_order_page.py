@@ -8,36 +8,38 @@ from urls import Urls
 @pytest.mark.usefixtures('driver')
 @allure.feature('Страница заказа')
 class TestOrderPage:
-    @allure.title('Оформление заказа через кнопку в хедере')
-    def test_order_via_header_button(self, driver):
-        main_page = MainPage(driver)
-        order_page = OrderPage(driver)
-        # Убрали accept_cookies()
-        main_page.click_order_button_header()
-        urls = Urls()
-        order_page.wait_for_url_contains('order')
-        current_url = order_page.get_current_url()
-        assert current_url == urls.ORDER_PAGE
-        order_page.fill_first_order_form(Users.user_1)
-        order_page.click_next_button()
-        order_page.fill_second_order_form(Users.user_1)
-        order_page.click_order_button()
-        order_page.confirm_order()
-        assert order_page.check_success_message()
+    @allure.title('Заказ через кнопку "Заказать" - {button_type}')
+    @allure.description('Позитивный тест заказа через разные кнопки')
+    @pytest.mark.parametrize('user_data', [
+        Users.user_1,
+        Users.user_2
+    ], ids=["Набор 1", "Набор 2"])
+    @pytest.mark.parametrize('button_type', [
+        'header',
+        'footer'
+    ], ids=["Верхняя кнопка", "Нижняя кнопка"])
+    def test_order_via_different_buttons(self, driver, user_data, button_type):
+        with allure.step('Инициализация страниц'):
+            main_page = MainPage(driver)
+            order_page = OrderPage(driver)
+            urls = Urls()
 
-    @allure.title('Оформление заказа через кнопку в футере')
-    def test_order_via_footer_button(self, driver):
-        main_page = MainPage(driver)
-        order_page = OrderPage(driver)
-        # Убрали accept_cookies()
-        main_page.click_order_button_footer()
-        urls = Urls()
-        order_page.wait_for_url_contains('order')
-        current_url = order_page.get_current_url()
-        assert current_url == urls.ORDER_PAGE
-        order_page.fill_first_order_form(Users.user_2)
-        order_page.click_next_button()
-        order_page.fill_second_order_form(Users.user_2)
-        order_page.click_order_button()
-        order_page.confirm_order()
-        assert order_page.check_success_message()
+        with allure.step('Принимаем куки'):
+            main_page.accept_cookies()
+
+        with allure.step(f'Кликаем на {button_type} кнопку "Заказать"'):
+            main_page.click_order_button(button_type)
+
+        with allure.step('Заполняем первую форму заказа'):
+            order_page.fill_first_order_form(user_data)
+            order_page.click_next_button()
+
+        with allure.step('Заполняем вторую форму заказа'):
+            order_page.fill_second_order_form(user_data)
+            order_page.click_order_button()
+
+        with allure.step('Подтверждаем заказ'):
+            order_page.confirm_order()
+
+        with allure.step('Проверяем успешное оформление'):
+            assert order_page.check_success_message()

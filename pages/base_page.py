@@ -9,11 +9,15 @@ class BasePage:
 
     @allure.step('Ожидание элемента {locator}')
     def wait_for_element(self, locator, timeout=15):
-        return WebDriverWait(self.driver, timeout).until(EC.visibility_of_element_located(locator))
+        return WebDriverWait(self.driver, timeout).until(
+            EC.visibility_of_element_located(locator)
+        )
 
     @allure.step('Ожидание что URL содержит {url_part}')
     def wait_for_url_contains(self, url_part, timeout=10):
-        return WebDriverWait(self.driver, timeout).until(EC.url_contains(url_part))
+        return WebDriverWait(self.driver, timeout).until(
+            EC.url_contains(url_part)
+        )
 
     @allure.step('Получение текущего URL')
     def get_current_url(self):
